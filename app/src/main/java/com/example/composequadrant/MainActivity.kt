@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,9 +34,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ComposeQuadrantTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Quadrants(
-                        modifier = Modifier.padding(innerPadding)
+                Surface(
+                    Modifier.fillMaxSize()
+                ){
+                    QuadrantApp(
+                        modifier = Modifier.padding()
                     )
                 }
             }
@@ -44,133 +47,70 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Quadrants(modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxSize()) {
-        Row(
-            modifier = modifier.fillMaxWidth()
-                .weight(0.5f)
-        ) {
-            Card(
-                modifier = modifier
-                    // .padding(16.dp)
-                    .weight(0.5f)
-                    .fillMaxSize(),
-                shape = RectangleShape
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = modifier.fillMaxSize()
-                        .background(Color(0xFFEADDFF))
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.text_composable_title),
-                        fontWeight = FontWeight.Bold,
-                        modifier = modifier.padding(bottom = 16.dp),
-                        textAlign = TextAlign.Center
-                    )
-                    Text(
-                        text = stringResource(R.string.text_composable_description),
-                        textAlign = TextAlign.Justify
-                    )
-                }
-            }
-
-            Card(
-                modifier = modifier
-                    // .padding(16.dp)
-                    .weight(0.5f)
-                    .fillMaxSize(),
-                shape = RectangleShape
-                    // .background(color = Color(0xFFD0BCFF))
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = modifier.fillMaxSize()
-                        .background(Color(0xFFD0BCFF))
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.image_composable_title),
-                        fontWeight = FontWeight.Bold,
-                        modifier = modifier.padding(bottom = 16.dp),
-                        textAlign = TextAlign.Justify
-                    )
-                    Text(
-                        text = stringResource(R.string.image_composable_description),
-                        textAlign = TextAlign.Justify
-                    )
-                }
-            }
+fun QuadrantApp(modifier: Modifier = Modifier) {
+    Column(Modifier.fillMaxSize()){
+        Row(Modifier.weight(1f)){
+            ComposableQuadrantCard(
+                title = stringResource(R.string.text_composable_title),
+                description = stringResource(R.string.text_composable_description),
+                backgroundColor = Color(0xFFEADDFF),
+                modifier = Modifier.weight(1f)
+            )
+            ComposableQuadrantCard(
+                title = stringResource(R.string.image_composable_title),
+                description = stringResource(R.string.image_composable_description),
+                backgroundColor = Color(0xFFD0BCFF),
+                modifier = Modifier.weight(1f)
+            )
         }
-
-        Row(
-            modifier = modifier.fillMaxWidth()
-                .weight(0.5f)
-        ) {
-            Card(
-                modifier = modifier
-                    //.padding(16.dp)
-                    .weight(0.5f)
-                    .fillMaxSize(),
-                shape = RectangleShape
-
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = modifier.fillMaxSize()
-                        .background(color = Color(0xFFB69DF8))
-                        .padding(16.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.row_composable_title),
-                        fontWeight = FontWeight.Bold,
-                        modifier = modifier.padding(bottom = 16.dp),
-                        textAlign = TextAlign.Justify
-                    )
-                    Text(
-                        text = stringResource(R.string.row_composable_description),
-                        textAlign = TextAlign.Justify
-                    )
-                }
-            }
-
-            Card(
-                modifier = modifier
-                    // .padding(16.dp)
-                    .weight(0.5f)
-                    .fillMaxSize(),
-                shape = RectangleShape
-            ) {
-                Column(
-                    modifier.fillMaxSize().background(Color(0xFFF6EDFF)).padding(16.dp),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = stringResource(R.string.column_composable_title),
-                        fontWeight = FontWeight.Bold,
-                        modifier = modifier.padding(bottom = 16.dp),
-                        textAlign = TextAlign.Justify
-                    )
-                    Text(
-                        text = stringResource(R.string.column_composable_description),
-                        textAlign = TextAlign.Justify
-                    )
-                }
-            }
+        Row(Modifier.weight(1f)){
+            ComposableQuadrantCard(
+                title = stringResource(R.string.row_composable_title),
+                description = stringResource(R.string.row_composable_description),
+                backgroundColor = Color(0xFFB69DF8),
+                modifier = Modifier.weight(1f)
+            )
+            ComposableQuadrantCard(
+                title = stringResource(R.string.column_composable_title),
+                description = stringResource(R.string.column_composable_description),
+                backgroundColor = Color(0xFFF6EDFF),
+                modifier = Modifier.weight(1f)
+            )
         }
     }
+}
 
+@Composable
+private fun ComposableQuadrantCard(
+    title: String,
+    description: String,
+    backgroundColor: Color,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(backgroundColor)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            text = title,
+            modifier = Modifier.padding(bottom = 16.dp),
+            fontWeight = FontWeight.Bold
+        )
+        Text(
+            text = description,
+            textAlign = TextAlign.Justify
+        )
+    }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun QuadrantsPreview() {
     ComposeQuadrantTheme {
-        Quadrants()
+        QuadrantApp()
     }
 }
